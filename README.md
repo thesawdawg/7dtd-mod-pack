@@ -25,3 +25,4 @@ To undo, delete the two mod folders from `Mods` and move the old ones back from 
 
 Install and test the new builds in the local game, then run
 `pwsh ./Build-Pack.ps1 -GameRoot <game folder> -Repository <owner/name>` and attach the three files in `dist/` to a new release.
+`-Mods <folder>` packs builds from another folder, and `-Output <folder>` puts the files somewhere else.
