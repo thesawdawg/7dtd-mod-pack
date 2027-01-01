@@ -33,6 +33,13 @@ To undo, delete the two mod folders from `Mods` and move the old ones back from 
 
 ## Publishing an update (maintainer)
 
-Install and test the new builds in the local game, then run
+The test kit's `release.py` does all of this, in a private repository: it packs the build that passed every test, makes a backup, installs
+it, publishes the release and checks the download. It uses `Build-Pack.ps1` from here.
+
+By hand: install and test the new builds in the local game, run
 `pwsh ./Build-Pack.ps1 -GameRoot <game folder> -Repository <owner/name>` and attach the three files in `dist/` to a new release.
 `-Mods <folder>` packs builds from another folder, and `-Output <folder>` puts the files somewhere else.
+
+`Install-Mods.cmd` runs on other players' computers. It must touch only the mods of this pack, delete nothing and put the old version back if
+something fails. Players keep their copy, so a change to it reaches them only when they download it again. This repository is public: no names
+of players or worlds, addresses or logs.
